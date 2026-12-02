@@ -3,10 +3,12 @@ import {
   type AnyPgColumn,
   check,
   date,
+  index,
   integer,
   pgEnum,
   pgTable,
   primaryKey,
+  real,
   text,
   timestamp,
   unique,
@@ -203,4 +205,63 @@ export const reactions = pgTable(
       .on(table.userId, table.articleId, table.type)
       .where(sql`${table.deletedAt} is null`),
   ],
+);
+
+export const analyticsEvents = pgTable(
+  "analytics_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    eventType: text("event_type").notNull(),
+    sourceApp: text("source_app").notNull(),
+    path: text("path").notNull(),
+    locale: locale("locale"),
+    sessionId: uuid("session_id"),
+    articleId: uuid("article_id").references(() => articles.id, { onDelete: "set null" }),
+    clickX: real("click_x"),
+    clickY: real("click_y"),
+    clickTarget: text("click_target"),
+    scrollPercent: integer("scroll_percent"),
+    locationLatitude: real("location_latitude"),
+    locationLongitude: real("location_longitude"),
+  },
+  (table) => [
+    check(
+      "analytics_events_type_check",
+      sql`${table.eventType} in ('page_view', 'article_view', 'resume_pdf_download', 'article_pdf_download', 'click', 'scroll', 'location_shared')`,
+    ),
+    check("analytics_events_source_check", sql`${table.sourceApp} in ('portfolio', 'articles')`),
+    check("analytics_events_path_check", sql`left(${table.path}, 1) = '/' and char_length(${table.path}) <= 512`),
+    check(
+      "analytics_events_click_coordinates_check",
+      sql`(${table.clickX} is null and ${table.clickY} is null) or (${table.clickX} is not null and ${table.clickY} is not null and ${table.clickX} between 0 and 1 and ${table.clickY} between 0 and 1)`,
+    ),
+    check(
+      "analytics_events_click_target_check",
+      sql`${table.clickTarget} is null or ${table.clickTarget} in ('a', 'button', 'summary', 'label', 'other')`,
+    ),
+    check(
+      "analytics_events_scroll_percent_check",
+      sql`${table.scrollPercent} is null or (${table.scrollPercent} between 0 and 100 and ${table.scrollPercent} % 10 = 0)`,
+    ),
+    check(
+      "analytics_events_location_pair_check",
+      sql`(${table.locationLatitude} is null and ${table.locationLongitude} is null) or (${table.locationLatitude} is not null and ${table.locationLongitude} is not null and ${table.locationLatitude} between -90 and 90 and ${table.locationLongitude} between -180 and 180)`,
+    ),
+    index("analytics_events_created_at_id_idx").on(table.createdAt, table.id),
+    index("analytics_events_session_created_idx").on(table.sessionId, table.createdAt),
+    index("analytics_events_source_path_created_idx").on(table.sourceApp, table.path, table.createdAt),
+    index("analytics_events_article_created_idx").on(table.articleId, table.createdAt),
+  ],
+);
+
+export const articleVisitCounts = pgTable(
+  "article_visit_counts",
+  {
+    articleId: uuid("article_id")
+      .primaryKey()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    views: integer("views").notNull().default(0),
+  },
+  (table) => [check("article_visit_counts_views_check", sql`${table.views} >= 0`)],
 );
