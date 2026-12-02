@@ -36,6 +36,13 @@
       "when": 1791080000000,
       "tag": "0004_editorial_import",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796218474000,
+      "tag": "0005_visitor_analytics",
+      "breakpoints": true
     }
   ]
 }

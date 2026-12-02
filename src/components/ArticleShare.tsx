@@ -10,6 +10,7 @@ import {
 } from "../print/articleDocument";
 import { buildArticlePdf, downloadArticlePdf } from "../print/articlePdf";
 import { printArticle } from "../print/printArticle";
+import { trackAnalyticsEvent } from "../analytics/client";
 import { copyToClipboard } from "../share/copyToClipboard";
 import {
   articleShareMessage,
@@ -82,6 +83,7 @@ export function ArticleShare({
       url,
     });
     downloadArticlePdf(bytes, articlePdfFilename(slug));
+    trackAnalyticsEvent({ type: "article_pdf_download", path: window.location.pathname, slug }, locale);
   }
 
   return (

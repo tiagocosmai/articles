@@ -10,6 +10,7 @@ const reactionHeaders = ["Gostei", "Parabéns", "Apoio", "Amei", "Genial", "Dive
 
 const columns: ColumnDef<any, AdminReportArticle>[] = [
   { accessorKey: "title", header: "Artigo" },
+  { accessorKey: "views", header: "Visitas" },
   { id: "pending", header: "Pendentes", accessorFn: (article) => article.comments.pending },
   { id: "approved", header: "Aprovados", accessorFn: (article) => article.comments.approved },
   { id: "rejected", header: "Recusados", accessorFn: (article) => article.comments.rejected },
