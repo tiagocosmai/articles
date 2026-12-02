@@ -66,7 +66,7 @@
 - Modify: `articles/src/db/schema.ts` only if an index or type refinement is needed after Task 1 review.
 
 **Interfaces:**
-- `POST /api/analytics/events` accepts a bounded batch of events with `type`, `source`, `path`, optional `locale`, optional analytics `sessionId`, optional public article `slug`, and type-specific normalized data. It responds without exposing database details.
+- `POST /api/analytics/events` accepts a bounded batch of events with `type`, `source`, `path`, required temporary analytics `sessionId`, optional `locale`, optional public article `slug`, and type-specific normalized data. It responds without exposing database details.
 - `OPTIONS /api/analytics/events` answers preflight for only configured origins; disallowed origins are rejected by the handler.
 - `GET /api/admin/analytics/events?cursor=<opaque>&limit=<n>` requires admin and returns newest retained events plus pagination and suggested retention days.
 - `POST /api/admin/analytics/events/purge` requires admin and accepts `{ "retentionDays": integer }`, returning cutoff and deleted row count.
