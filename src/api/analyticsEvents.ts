@@ -6,7 +6,7 @@ import {
   articleVisitCounts,
   articles,
 } from "../db/schema";
-import type { TestDatabase } from "../db/testDb";
+import type { DbExecutor, TestDatabase } from "../db/testDb";
 import type { Locale } from "../types/content";
 import { analyticsRetentionDays } from "../analytics/config";
 import { toStoredAnalyticsEvent, type AnalyticsEventInput } from "../analytics/eventContract";
@@ -56,7 +56,7 @@ export function consumeAnalyticsRate(events: AnalyticsEventInput[], now = Date.n
   return true;
 }
 
-async function publicArticleId(db: TestDatabase, slug: string): Promise<string | null> {
+async function publicArticleId(db: DbExecutor, slug: string): Promise<string | null> {
   const [article] = await db
     .select({ id: articles.id, publishedOn: articles.publishedOn })
     .from(articles)
@@ -79,7 +79,7 @@ export async function ingestAnalyticsEvents(db: TestDatabase, events: AnalyticsE
     for (const event of events) {
       let articleId: string | null = null;
       if (event.type === "article_view" || event.type === "article_pdf_download") {
-        articleId = await publicArticleId(tx as TestDatabase, event.slug);
+        articleId = await publicArticleId(tx, event.slug);
         if (!articleId) continue;
       }
 
