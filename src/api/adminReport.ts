@@ -1,5 +1,5 @@
 import { isNull, sql } from "drizzle-orm";
-import { articleLocales, articles, comments, reactions } from "../db/schema";
+import { articleLocales, articleVisitCounts, articles, comments, reactions } from "../db/schema";
 import type { TestDatabase } from "../db/testDb";
 import type { ReaderSession } from "./reactions";
 
@@ -9,6 +9,7 @@ export type AdminReportArticle = {
   slug: string;
   title: string;
   publishedOn: string;
+  views: number;
   comments: { pending: number; approved: number; rejected: number };
   reactions: Record<ReactionType, number>;
 };
@@ -56,6 +57,8 @@ export async function getAdminReport(db: TestDatabase, session: ReaderSession) {
     .from(reactions)
     .where(isNull(reactions.deletedAt))
     .groupBy(reactions.articleId, reactions.type);
+  const visitRows = await db.select().from(articleVisitCounts);
+  const viewsByArticle = new Map(visitRows.map((row) => [row.articleId, row.views]));
 
   const articlesOut: AdminReportArticle[] = articleRows.map((article) => {
     const commentsCount = { pending: 0, approved: 0, rejected: 0 };
@@ -72,6 +75,7 @@ export async function getAdminReport(db: TestDatabase, session: ReaderSession) {
       slug: article.slug,
       title: titleFor(article.slug, localeRows.filter((locale) => locale.articleId === article.id)),
       publishedOn: article.publishedOn,
+      views: viewsByArticle.get(article.id) ?? 0,
       comments: commentsCount,
       reactions: reactionCount,
     };

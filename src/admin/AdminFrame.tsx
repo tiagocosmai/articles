@@ -5,9 +5,10 @@ const sections = [
   { value: "report", href: "/admin", label: "Relatório" },
   { value: "comments", href: "/admin/comentarios", label: "Comentários" },
   { value: "posts", href: "/admin/posts", label: "Posts" },
+  { value: "events", href: "/admin/eventos", label: "Eventos" },
 ] as const;
 
-export function AdminFrame({ view, children }: { view: "report" | "comments" | "posts"; children: ReactNode }) {
+export function AdminFrame({ view, children }: { view: "report" | "comments" | "posts" | "events"; children: ReactNode }) {
   return (
     <main className="admin-panel min-h-full bg-surface-dark px-4 py-6 text-white [color-scheme:dark]">
       <Tabs value={view} variant="primary">
