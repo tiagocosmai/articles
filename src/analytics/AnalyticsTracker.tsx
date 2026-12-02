@@ -37,7 +37,7 @@ export function AnalyticsTracker({ articleSlugs }: { articleSlugs: string[] }) {
       return;
     }
     const slug = path.slice(1);
-    if (!path.includes("/") && slugs.has(slug)) {
+    if (slug && !slug.includes("/") && slugs.has(slug)) {
       lastPageKey.current = pageKey;
       trackAnalyticsEvent({ type: "article_view", path, slug }, locale);
     }
