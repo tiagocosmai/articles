@@ -12,6 +12,7 @@ export type EmbedMessage =
       locale: EmbedLocale;
       theme: EmbedTheme;
       origin?: string;
+      analyticsSessionId?: string;
     }
   | { channel: typeof EMBED_CHANNEL; topic: "scroll-top" }
   | { channel: typeof EMBED_CHANNEL; topic: "scroll"; scrollY: number }
@@ -25,6 +26,7 @@ export type EmbedMessage =
 
 const LOCALES = new Set<EmbedLocale>(["pt", "en", "es"]);
 const THEMES = new Set<EmbedTheme>(["dark", "light"]);
+const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export function isTrustedEmbedOrigin(origin: string): boolean {
   if (origin === window.location.origin) return true;
@@ -56,6 +58,9 @@ export function parseEmbedMessage(data: unknown): EmbedMessage | null {
     if (typeof record.theme !== "string" || !THEMES.has(record.theme as EmbedTheme)) {
       return null;
     }
+    if (record.analyticsSessionId !== undefined && (typeof record.analyticsSessionId !== "string" || !SESSION_ID.test(record.analyticsSessionId))) {
+      return null;
+    }
     const origin =
       typeof record.origin === "string" && /^https?:\/\/[^/]+$/.test(record.origin)
         ? record.origin
@@ -66,6 +71,7 @@ export function parseEmbedMessage(data: unknown): EmbedMessage | null {
       locale: record.locale as EmbedLocale,
       theme: record.theme as EmbedTheme,
       ...(origin ? { origin } : {}),
+      ...(typeof record.analyticsSessionId === "string" ? { analyticsSessionId: record.analyticsSessionId } : {}),
     };
   }
   return null;

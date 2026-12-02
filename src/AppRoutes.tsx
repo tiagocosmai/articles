@@ -6,6 +6,8 @@ import { LoginCookies } from "./components/LoginCookies";
 import { ArticlePage } from "./screens/ArticlePage";
 import { HomePage } from "./screens/HomePage";
 import { NotFoundPage } from "./screens/NotFoundPage";
+import { AnalyticsTracker } from "./analytics/AnalyticsTracker";
+import { LocationShareControl } from "./analytics/LocationShareControl";
 import type { LoadedContent } from "./types/content";
 
 function AppShell({ content }: { content: LoadedContent }) {
@@ -23,6 +25,7 @@ function AppShell({ content }: { content: LoadedContent }) {
       data-theme={mode}
       className={`flex h-full min-h-full flex-col ${themeClass}`}
     >
+      <AnalyticsTracker articleSlugs={content.articles.map((article) => article.slug)} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <LoginCookies />
         <Routes>
@@ -31,6 +34,7 @@ function AppShell({ content }: { content: LoadedContent }) {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <LocationShareControl />
     </div>
   );
 }

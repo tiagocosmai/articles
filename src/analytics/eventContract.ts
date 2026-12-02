@@ -1,4 +1,4 @@
-import type { Locale } from "../types/locale";
+import type { Locale } from "../types/content";
 
 export const analyticsEventTypes = [
   "page_view",

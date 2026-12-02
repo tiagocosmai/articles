@@ -77,6 +77,9 @@ export const ui: Record<Locale, Record<string, string>> = {
     comment_pending_notice: "Seu comentário ficará visível assim que a moderação for concluída.",
     comment_pending_close: "Entendi",
     footer_portfolio: "Portfólio",
+    share_location: "Compartilhar localização aproximada",
+    location_shared: "Localização aproximada compartilhada.",
+    location_share_error: "Não foi possível compartilhar a localização.",
     lang_select_aria: "Selecionar idioma",
   },
   en: {
@@ -155,6 +158,9 @@ export const ui: Record<Locale, Record<string, string>> = {
     comment_pending_notice: "Your comment will be visible once moderation is complete.",
     comment_pending_close: "Got it",
     footer_portfolio: "Portfolio",
+    share_location: "Share approximate location",
+    location_shared: "Approximate location shared.",
+    location_share_error: "Could not share location.",
     lang_select_aria: "Select language",
   },
   es: {
@@ -233,6 +239,9 @@ export const ui: Record<Locale, Record<string, string>> = {
     comment_pending_notice: "Tu comentario será visible cuando termine la moderación.",
     comment_pending_close: "Entendido",
     footer_portfolio: "Portafolio",
+    share_location: "Compartir ubicación aproximada",
+    location_shared: "Ubicación aproximada compartida.",
+    location_share_error: "No se pudo compartir la ubicación.",
     lang_select_aria: "Seleccionar idioma",
   },
 };

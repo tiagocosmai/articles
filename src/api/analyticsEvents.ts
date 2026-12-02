@@ -7,7 +7,7 @@ import {
   articles,
 } from "../db/schema";
 import type { TestDatabase } from "../db/testDb";
-import type { Locale } from "../types/locale";
+import type { Locale } from "../types/content";
 import { analyticsRetentionDays } from "../analytics/config";
 import { toStoredAnalyticsEvent, type AnalyticsEventInput } from "../analytics/eventContract";
 import type { ReaderSession } from "./reactions";

@@ -29,6 +29,8 @@ Os contadores começam em zero quando a coleta é publicada; visitas anteriores 
 3. Publique o Articles para ativar o endpoint e a administração.
 4. Publique o Portfólio no GitHub Pages; no build local, `VITE_ANALYTICS_API_ORIGIN` pode apontar para o Articles local ou de produção. Se ausente, o client usa a origem de produção documentada acima.
 
+Depois do deploy, abra `/admin/eventos` para confirmar os eventos recebidos, use o relatório para conferir a coluna **Visitas** e execute o expurgo manual com o prazo desejado. O expurgo remove apenas eventos detalhados; os totais por artigo permanecem.
+
 ## O que os eventos representam
 
 Views são carregamentos de página, sem deduplicação por visitante. Eventos de download significam que o fluxo de geração/abertura da impressão foi iniciado com sucesso; o navegador não informa se a pessoa confirmou salvar o arquivo. Cliques guardam somente posição normalizada e tipo estrutural permitido. Rolagem guarda faixas de progresso. Localização aproximada só é solicitada após ação explícita e é arredondada no cliente antes do envio.

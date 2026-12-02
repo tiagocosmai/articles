@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocale } from "../context/LocaleContext";
 import { useTheme } from "../context/ThemeContext";
 import { rememberPortfolioOrigin } from "../share/articleShareUrl";
+import { ensureStandaloneAnalyticsSession, setAnalyticsSessionFromParent } from "../analytics/client";
 import {
   isTrustedEmbedOrigin,
   parseEmbedMessage,
@@ -22,6 +23,9 @@ export function useEmbedBridge() {
         setLocale(message.locale);
         setMode(message.theme);
         if (message.origin) rememberPortfolioOrigin(message.origin);
+        if (!message.analyticsSessionId || !setAnalyticsSessionFromParent(message.analyticsSessionId)) {
+          ensureStandaloneAnalyticsSession();
+        }
         return;
       }
       if (message.topic === "scroll-top") {
